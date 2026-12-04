@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Close & Forget",
+  "version": "1.0.0",
+  "description": "고른 탭만, 닫는 순간 그 탭의 방문 기록·쿠키·캐시를 지워요. 내 브라우저에 남는 기록만 지웁니다.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabs", "history", "browsingData", "storage", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Close & Forget · 클릭하면 이 탭을 ON/OFF",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

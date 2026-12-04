@@ -1,0 +1,93 @@
+/* 디자인 시안 기준 색·글꼴. 외부 웹폰트는 불러오지 않는다(외부 통신 없음). */
+:root {
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --mint: #f0fdfa;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --gray-box: #f3f4f6;
+  --warn-bg: #fdf8e7;
+  --warn-ink: #92400e;
+  --switch-off: #9ca3af;
+
+  font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all; /* 한국어를 단어 단위로 줄바꿈 */
+  overflow-wrap: anywhere;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* 스위치 */
+.switch {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--switch-off);
+  cursor: pointer;
+  transition: background 0.15s;
+  padding: 0;
+}
+.switch[aria-checked='true'] {
+  background: var(--teal);
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: transform 0.15s;
+}
+.switch[aria-checked='true']::after {
+  transform: translateX(20px);
+}
+.switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* 로고 */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.logo img {
+  display: block;
+  border-radius: 8px;
+}
